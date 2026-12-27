@@ -207,6 +207,43 @@
   }
 }
 
+/* Page change: eight buildings go up floor by floor, in the shape of the logo, until
+   they fill the screen. The page swaps behind them and they lift away. */
+@keyframes build-up {
+  0% {
+    transform: translateY(100%);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  55%,
+  65% {
+    transform: translateY(var(--top));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes build-lift {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+.build-bar {
+  /* Floor slabs */
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 3.25rem);
+  will-change: transform;
+}
+
+[data-phase='build'] .build-bar {
+  animation: build-up 0.54s var(--delay) both;
+}
+
+[data-phase='lift'] .build-bar {
+  animation: build-lift 0.44s cubic-bezier(0.6, 0, 0.3, 1) var(--delay) both;
+}
+
 @keyframes menu-open {
   from {
     clip-path: inset(0 0 100% 0);

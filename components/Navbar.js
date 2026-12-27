@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { Bars3Icon, PhoneIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import Logo from './Logo'
+import { useBuildTransition } from './PageTransition'
 import { COMPANY } from '../lib/company'
 
 const navItems = [
@@ -15,6 +16,7 @@ const navItems = [
 
 export default function Navbar() {
   const { pathname } = useRouter()
+  const changePage = useBuildTransition()
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_1px_0_rgba(12,23,64,0.12)]">
       <nav aria-label="เมนูหลัก" className="wrap flex h-20 items-center justify-between gap-6">
-        <Link href="/" aria-label="Kitti Construction หน้าแรก">
+        <Link href="/" onClick={changePage} aria-label="Kitti Construction หน้าแรก">
           <Logo priority className="w-24" />
         </Link>
 
@@ -38,6 +40,7 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={changePage}
               aria-current={isActive(item.href) ? 'page' : undefined}
               className={`flex items-center border-y-4 border-transparent font-medium transition-colors hover:text-brand ${
                 isActive(item.href) ? 'border-b-brand text-brand' : ''
@@ -74,7 +77,10 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 style={{ '--delay': `${60 + index * 45}ms` }}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false)
+                  changePage(event)
+                }}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`rise-in py-3 font-display text-xl font-semibold ${isActive(item.href) ? 'text-brand' : ''}`}
               >

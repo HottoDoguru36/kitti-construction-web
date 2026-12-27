@@ -1,5 +1,6 @@
 import '../styles/globals.css'
 import { Anuphan, Bai_Jamjuree } from 'next/font/google'
+import PageTransition from '../components/PageTransition'
 import { useScrollReveal } from '../lib/useScrollReveal'
 import { Analytics } from '@vercel/analytics/next'
 
@@ -16,7 +17,9 @@ export default function MyApp({ Component, pageProps, router }) {
   return (
     <>
       <div className={`${display.variable} ${body.variable} flex min-h-screen flex-col font-body`}>
-        <Component {...pageProps} />
+        <PageTransition>
+          <Component {...pageProps} />
+        </PageTransition>
       </div>
       <Analytics />
     </>
