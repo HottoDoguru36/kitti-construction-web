@@ -17,9 +17,8 @@ export default function MyApp({ Component, pageProps, router }) {
   return (
     <>
       <div className={`${display.variable} ${body.variable} flex min-h-screen flex-col font-body`}>
-        <PageTransition>
-          <Component {...pageProps} />
-        </PageTransition>
+        <Component {...pageProps} />
+        <PageTransition />
       </div>
       <Analytics />
     </>
