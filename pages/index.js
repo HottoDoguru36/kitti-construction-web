@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import Script from 'next/script'
 import { CheckIcon } from '@heroicons/react/24/solid'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import GableFrame from '../components/GableFrame'
 import BarReveal from '../components/BarReveal'
+import FacebookPage from '../components/FacebookPage'
 import StatCounter from '../components/StatCounter'
 import ContactForm from '../components/ContactForm'
 import { COMPANY } from '../lib/company'
@@ -293,33 +293,7 @@ export default function Home() {
                 เปิดเพจ Facebook
               </a>
             </div>
-            <div className="flex min-h-[12rem] min-w-0 items-center justify-center overflow-hidden bg-white">
-              <Script
-                strategy="lazyOnload"
-                crossOrigin="anonymous"
-                src="https://connect.facebook.net/th_TH/sdk.js"
-                onReady={() => {
-                  window.FB.init({ version: 'v18.0', xfbml: false })
-                  window.FB.XFBML.parse()
-                }}
-              />
-              <div
-                className="fb-page w-full max-w-[500px] text-center"
-                data-href={COMPANY.facebook}
-                data-tabs="timeline"
-                data-width="500"
-                data-height="560"
-                data-small-header="false"
-                data-adapt-container-width="true"
-                data-hide-cover="false"
-                data-show-facepile="true"
-                data-lazy="true"
-              >
-                <blockquote cite={COMPANY.facebook} className="fb-xfbml-parse-ignore">
-                  <a href={COMPANY.facebook} className="text-brand underline underline-offset-4">KTC รับสร้างบ้าน กรุงเทพและปริมณฑล</a>
-                </blockquote>
-              </div>
-            </div>
+            <FacebookPage />
           </div>
         </section>
 
