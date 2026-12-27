@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 const DURATION_MS = 1200
 
 export default function StatCounter({ value, suffix = '', label }) {
-  const [display, setDisplay] = useState(0)
+  const [display, setDisplay] = useState(value)
   const ref = useRef(null)
   const startedRef = useRef(false)
 
@@ -13,10 +13,7 @@ export default function StatCounter({ value, suffix = '', label }) {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (prefersReducedMotion) {
-      setDisplay(value)
-      return
-    }
+    if (prefersReducedMotion) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -41,12 +38,12 @@ export default function StatCounter({ value, suffix = '', label }) {
   }, [value])
 
   return (
-    <div ref={ref} className="text-center">
-      <p className="text-4xl font-bold text-amber-300 sm:text-5xl">
+    <div ref={ref}>
+      <p className="font-display text-5xl font-bold tabular-nums lg:text-7xl">
         {display.toLocaleString('th-TH')}
         {suffix}
       </p>
-      <p className="mt-2 text-sm text-slate-300 sm:text-base">{label}</p>
+      <p className="mt-2 text-lg text-sky">{label}</p>
     </div>
   )
 }

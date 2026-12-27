@@ -1,11 +1,9 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import Image from 'next/image'
-import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import Seo from '../components/Seo'
-import HazardStripe from '../components/HazardStripe'
-import { buildBreadcrumbSchema } from '../lib/breadcrumbSchema'
-import { LOGO_URL } from '../lib/siteUrl'
+import PageHeader from '../components/PageHeader'
+import { CheckIcon } from '@heroicons/react/24/solid'
+import { buildBreadcrumbSchema, buildPageSchema } from '../lib/breadcrumbSchema'
 
 const values = [
   'ทีมงานมืออาชีพ ดูแลงานตั้งแต่เริ่มต้นจนส่งมอบ',
@@ -17,7 +15,7 @@ const values = [
 const services = [
   'รับสร้างบ้านตามแบบ',
   'ออกแบบบ้านใหม่ตามความต้องการ',
-  'รับสร้างอาคารและอพาร์ทเมนท์',
+  'รับสร้างอาคารและอพาร์ตเมนต์',
   'รับเหมาก่อสร้างครบวงจร',
 ]
 
@@ -25,21 +23,11 @@ export default function About() {
   return (
     <>
       <Seo
-        title="เกี่ยวกับเรา"
+        title="เกี่ยวกับเรา ผู้รับเหมาก่อสร้างบ้านในกรุงเทพ"
         canonicalPathname="/about"
-        description="Kitti Construction คือบริษัทรับเหมาก่อสร้างครบวงจร ตั้งแต่ออกแบบ ควบคุมงบประมาณ ไปจนถึงการก่อสร้างและส่งมอบผลงาน"
+        description="รู้จัก Kitti Construction บริษัทรับเหมาก่อสร้างบ้านและอาคารครบวงจรในเขตสายไหม กรุงเทพฯ ตั้งแต่ออกแบบ ควบคุมงบประมาณ ไปจนถึงก่อสร้างและส่งมอบ"
         schema={[
-          {
-            '@context': 'https://schema.org',
-            '@type': 'AboutPage',
-            name: 'เกี่ยวกับเรา - Kitti Construction',
-            url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kitticonstruction.com') + '/about',
-            publisher: {
-              '@type': 'Organization',
-              name: 'Kitti Construction',
-              logo: LOGO_URL,
-            },
-          },
+          buildPageSchema('AboutPage', 'เกี่ยวกับ Kitti Construction', '/about'),
           buildBreadcrumbSchema([
             { name: 'หน้าแรก', pathname: '/' },
             { name: 'เกี่ยวกับเรา', pathname: '/about' },
@@ -47,62 +35,32 @@ export default function About() {
         ]}
       />
       <Navbar />
-      <main className="bg-slate-50 pt-24 text-slate-900">
-        <section className="bg-slate-950 py-20 text-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-300">About us</p>
-              <h1 className="mt-3 text-4xl font-bold sm:text-5xl">เกี่ยวกับเรา</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                Kitti Construction คือบริษัทรับเหมาก่อสร้างที่ให้บริการแบบครบวงจร ตั้งแต่ออกแบบ ควบคุมงบประมาณ ไปจนถึงการก่อสร้างและส่งมอบผลงานที่พร้อมใช้งานจริง
-              </p>
-            </div>
-            <div className="flex justify-center">
-              <div className="relative flex h-72 w-72 items-center justify-center rounded-[2rem] border border-amber-400/30 bg-white/5 p-8 shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96">
-                <Image src="/images/logo.png" alt="Kitti Construction Logo" fill sizes="384px" className="object-contain p-8 drop-shadow-2xl" />
-              </div>
-            </div>
+      <main>
+        <PageHeader title="เกี่ยวกับเรา" image="/images/slide2.jpg" imageAlt="แบบบ้านสองชั้นพร้อมโรงจอดรถ โดย Kitti Construction">
+          <p>
+            Kitti Construction คือบริษัทรับเหมาก่อสร้างที่ให้บริการแบบครบวงจร ตั้งแต่ออกแบบ ควบคุมงบประมาณ ไปจนถึงการก่อสร้างและส่งมอบผลงานที่พร้อมใช้งานจริง
+          </p>
+        </PageHeader>
+
+        <section className="wrap grid gap-16 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28">
+          <div>
+            <h2 className="text-3xl sm:text-4xl">สิ่งที่เราให้ความสำคัญ</h2>
+            <ul className="mt-8 grid gap-6">
+              {values.map((item) => (
+                <li key={item} className="flex gap-3 text-lg leading-8">
+                  <CheckIcon className="mt-1 h-6 w-6 flex-none text-brand" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
-
-        <HazardStripe />
-
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-700">Our values</p>
-              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">สิ่งที่เราให้ความสำคัญ</h2>
-              <div className="mt-8 space-y-4">
-                {values.map((item, index) => (
-                  <div
-                    key={item}
-                    data-aos="fade-up"
-                    data-aos-delay={index * 80}
-                    className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                  >
-                    <CheckCircleIcon className="mt-0.5 h-6 w-6 flex-none text-emerald-500" />
-                    <span className="text-slate-700">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-700">Services</p>
-              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">บริการของเรา</h2>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {services.map((service, index) => (
-                  <div
-                    key={service}
-                    data-aos="fade-up"
-                    data-aos-delay={index * 80}
-                    className="rounded-2xl bg-slate-950 p-5 text-white shadow-lg"
-                  >
-                    <p className="text-lg font-medium">{service}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="on-dark bg-brand p-8 text-white sm:p-12">
+            <h2 className="text-3xl sm:text-4xl">บริการของเรา</h2>
+            <ul className="mt-8 grid gap-5 font-display text-xl font-semibold">
+              {services.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

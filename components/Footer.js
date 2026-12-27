@@ -1,60 +1,55 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import Logo from './Logo'
+import { COMPANY } from '../lib/company'
 
 const footerLinks = [
   { href: '/', label: 'หน้าแรก' },
   { href: '/about', label: 'เกี่ยวกับเรา' },
   { href: '/services', label: 'บริการ' },
+  { href: '/projects', label: 'ขั้นตอนการทำงาน' },
   { href: '/portfolios', label: 'ผลงาน' },
   { href: '/contact', label: 'ติดต่อเรา' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div>
-            <div className="flex items-center gap-3">
-              <Image src="/images/logo.png" alt="Kitti Construction" width={48} height={48} className="rounded-full object-cover" />
-              <div>
-                <div className="text-sm font-semibold tracking-[0.22em] text-amber-300">KITTI CONSTRUCTION</div>
-                <div className="text-sm text-slate-300">รับเหมาก่อสร้างครบวงจร</div>
-              </div>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
-              ทีมงานมืออาชีพสำหรับงานก่อสร้าง ออกแบบ และควบคุมงานอย่างเป็นระบบ เพื่อผลงานที่สวยงามและส่งมอบตรงเวลา
+    <footer className="on-dark bg-ink text-white">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1.3fr_1fr]">
+        <div>
+          <div className="inline-block bg-white p-3">
+            <Logo className="w-32" />
+          </div>
+          <p className="mt-5 max-w-xs leading-7 text-sky-deep">
+            รับเหมาก่อสร้างบ้านและอาคารครบวงจร ออกแบบ ก่อสร้าง และควบคุมงานอย่างเป็นระบบ
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-lg">ติดต่อเรา</h2>
+          <address className="mt-4 grid gap-3 not-italic leading-7 text-sky-deep">
+            <p>
+              <a href={COMPANY.phoneHref} className="hover:text-white">{COMPANY.phone}</a> ({COMPANY.contactPerson})
             </p>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold">ติดต่อเรา</h4>
-            <div className="mt-4 space-y-2 text-sm text-slate-300">
-              <p>โทรศัพท์: 085-814-5434 (คุณสอง)</p>
-              <p>อีเมล: kitticonstruction1624@gmail.com</p>
-              <p>ที่อยู่: 2/2 พหลโยธิน 54/1 แยก 8-4</p>
-              <p>แขวงคลองถนน เขตสายไหม กรุงเทพฯ 10220</p>
-            </div>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-semibold">เมนูเว็บไซต์</h4>
-            <ul className="mt-4 space-y-2 text-sm text-slate-300">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-amber-300">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <a href={`mailto:${COMPANY.email}`} className="break-all hover:text-white">{COMPANY.email}</a>
+            <p className="max-w-xs">{COMPANY.address}</p>
+            <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">
+              Facebook ของเรา
+            </a>
+          </address>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-400">
-          © {new Date().getFullYear()} Kitti Construction. All Rights Reserved.
-        </div>
+        <nav aria-label="เมนูส่วนท้าย">
+          <h2 className="text-lg">เมนูเว็บไซต์</h2>
+          <ul className="mt-4 grid gap-3 text-sky-deep">
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="hover:text-white">{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
+      <p className="wrap pb-8 text-sm text-sky-deep">© {new Date().getFullYear()} Kitti Construction</p>
     </footer>
   )
 }

@@ -1,34 +1,21 @@
 import Head from 'next/head'
+import { SITE_URL } from '../lib/siteUrl'
 
 const DEFAULT_SITE_NAME = 'Kitti Construction'
 const DEFAULT_SITE_DESCRIPTION =
   'บริษัทรับเหมาก่อสร้างครบวงจร บริการออกแบบ ก่อสร้าง ควบคุมงาน และส่งมอบงานคุณภาพสำหรับบ้านและอาคาร'
 
-function getSiteUrl() {
-  const env =
-    typeof process !== 'undefined' &&
-    process?.env &&
-    process.env.NEXT_PUBLIC_SITE_URL
-      ? process.env.NEXT_PUBLIC_SITE_URL
-      : undefined
-
-  return env || 'https://kitticonstruction.com'
-}
-
 function buildAbsoluteUrl(pathname) {
   if (!pathname) return null
-  const base = getSiteUrl().replace(/\/+$/, '')
   const normalizedPath = pathname.startsWith('/') ? pathname : `/${pathname}`
-  return `${base}${normalizedPath}`
+  return `${SITE_URL}${normalizedPath}`
 }
 
 export default function Seo({
   title,
   description = DEFAULT_SITE_DESCRIPTION,
   canonicalPathname,
-  ogImage = '/images/logo.png',
-  ogImageWidth = 1200,
-  ogImageHeight = 630,
+  ogImage = '/images/slide1.jpg',
   schema = null,
   robots = 'index,follow',
   type = 'website',
@@ -46,7 +33,7 @@ export default function Seo({
 
       <meta key="description" name="description" content={description} />
       <meta key="robots" name="robots" content={robots} />
-      <meta key="theme-color" name="theme-color" content="#0f172a" />
+      <meta key="theme-color" name="theme-color" content="#1B36A8" />
 
       {canonicalUrl && (
         <link key="canonical" rel="canonical" href={canonicalUrl} />
@@ -64,8 +51,6 @@ export default function Seo({
       {canonicalUrl && <meta key="og:url" property="og:url" content={canonicalUrl} />}
 
       <meta key="og:image" property="og:image" content={absoluteOgImage} />
-      <meta key="og:image:width" property="og:image:width" content={String(ogImageWidth)} />
-      <meta key="og:image:height" property="og:image:height" content={String(ogImageHeight)} />
       <meta key="og:image:alt" property="og:image:alt" content={fullTitle} />
 
       <meta

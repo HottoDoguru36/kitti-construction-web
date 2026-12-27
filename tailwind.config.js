@@ -1,24 +1,17 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}"
-  ],
+  content: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      colors: {
+        // Taken from the KTC logo: its blue, a deep shade of it, and the pale sky behind a house.
+        brand: { DEFAULT: '#1B36A8', dark: '#142A85' },
+        ink: { DEFAULT: '#0C1740', soft: '#46507A' },
+        sky: { DEFAULT: '#E3EBF8', deep: '#C4D3EE' },
+      },
       fontFamily: {
-        noto: ['"Noto Sans Thai"', '"Noto Sans"', 'sans-serif'],
-        roboto: ['Roboto', 'sans-serif'],
-      },
-
-      keyframes: {
-        'fade-in': {
-          '0%': { opacity: 0, transform: 'translateY(16px)' },
-          '100%': { opacity: 1, transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'fade-in': 'fade-in 0.6s ease forwards',
+        display: ['var(--font-display)', 'sans-serif'],
+        body: ['var(--font-body)', 'sans-serif'],
       },
     },
   },

@@ -1,10 +1,5 @@
-import fs from 'fs'
-import path from 'path'
-
-function toISODate(date) {
-  if (!(date instanceof Date)) return null
-  return date.toISOString().slice(0, 10)
-}
+import { getPortfolioList } from '../lib/portfoliosData'
+import { SITE_URL } from '../lib/siteUrl'
 
 function escapeXml(value) {
   const s = String(value)
@@ -17,41 +12,7 @@ function escapeXml(value) {
     .replace(/'/g, `${amp}apos;`)
 }
 
-function getSiteUrl() {
-  const env = process.env.NEXT_PUBLIC_SITE_URL
-  if (env) return String(env).replace(/\/+$/, '')
-  return 'https://kitticonstruction.com'
-}
-
-function readPortfolioProjects() {
-  const basePath = path.join(process.cwd(), 'public', 'images', 'portfolios')
-  if (!fs.existsSync(basePath)) return []
-
-  const items = fs
-    .readdirSync(basePath, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => {
-      const dirPath = path.join(basePath, d.name)
-      let lastMod = null
-      try {
-        const stat = fs.statSync(dirPath)
-        lastMod = stat?.mtime ? new Date(stat.mtime) : null
-      } catch {
-        lastMod = null
-      }
-
-      return {
-        name: d.name,
-        lastMod,
-      }
-    })
-
-  return items
-}
-
 export async function getServerSideProps({ res }) {
-  const siteUrl = getSiteUrl()
-
   const staticRoutes = [
     { path: '/', changefreq: 'weekly', priority: '1.0' },
     { path: '/about', changefreq: 'weekly', priority: '0.7' },
@@ -61,16 +22,16 @@ export async function getServerSideProps({ res }) {
     { path: '/contact', changefreq: 'weekly', priority: '0.8' },
   ]
 
-  const projects = readPortfolioProjects()
+  const projects = getPortfolioList()
 
   const urlItems = [
     ...staticRoutes.map((r) => {
-      const loc = `${siteUrl}${r.path}`
-      return { loc, lastMod: null, changefreq: r.changefreq, priority: r.priority }
+      const loc = `${SITE_URL}${r.path}`
+      return { loc, changefreq: r.changefreq, priority: r.priority }
     }),
     ...projects.map((p) => {
-      const loc = `${siteUrl}/portfolios/${encodeURIComponent(p.name)}`
-      return { loc, lastMod: p.lastMod, changefreq: 'weekly', priority: '0.6' }
+      const loc = `${SITE_URL}/portfolios/${encodeURIComponent(p.name)}`
+      return { loc, changefreq: 'weekly', priority: '0.6' }
     }),
   ]
 
@@ -78,8 +39,7 @@ export async function getServerSideProps({ res }) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urlItems
   .map((u) => {
-    const lastmod = u.lastMod ? `<lastmod>${escapeXml(toISODate(u.lastMod))}</lastmod>` : ''
-    return `<url><loc>${escapeXml(u.loc)}</loc>${lastmod}<changefreq>${escapeXml(
+    return `<url><loc>${escapeXml(u.loc)}</loc><changefreq>${escapeXml(
       u.changefreq
     )}</changefreq><priority>${escapeXml(u.priority)}</priority></url>`
   })

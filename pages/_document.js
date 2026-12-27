@@ -11,12 +11,8 @@ export default function Document() {
           name="google-site-verification"
           content="BtihpSb676LyuPgdN1uz4nijflu7Lj6Jfbnmgn73UTU"
         />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&family=Roboto:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
       </Head>
-      <body className="font-noto">
+      <body>
         <Main />
         <NextScript />
       </body>
