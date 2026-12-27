@@ -104,7 +104,7 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <a href="mailto:ktc@hotmail.com" className="group rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:bg-white/10">
+                <a href="mailto:kitticonstruction1624@gmail.com" className="group rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:bg-white/10">
                   <div className="flex items-start gap-3">
                     <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-blue-500 text-white shadow-lg">
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">

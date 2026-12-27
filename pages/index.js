@@ -95,17 +95,22 @@ export default function Home() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('กำลังส่งข้อความ...')
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    })
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
 
-    if (res.ok) {
-      setStatus('ส่งข้อความเรียบร้อย ทีมงานจะติดต่อกลับโดยเร็วที่สุด')
-      setFormData({ name: '', email: '', phone: '', message: '' })
-    } else {
-      setStatus('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง')
+      if (res.ok) {
+        setStatus('ส่งข้อความเรียบร้อย ทีมงานจะติดต่อกลับโดยเร็วที่สุด')
+        setFormData({ name: '', email: '', phone: '', message: '' })
+      } else {
+        const data = await res.json().catch(() => ({}))
+        setStatus(data.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง')
+      }
+    } catch {
+      setStatus('ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง')
     }
   }
 

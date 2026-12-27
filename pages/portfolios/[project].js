@@ -9,6 +9,7 @@ import { getPortfolioList, getPortfolioImages } from '../../lib/portfoliosData'
 import { buildBreadcrumbSchema } from '../../lib/breadcrumbSchema'
 
 export default function PortfolioDetail({ project, images }) {
+  const projectPathname = `/portfolios/${encodeURIComponent(project)}`
   const [index, setIndex] = useState(0)
   const [isGalleryVisible, setIsGalleryVisible] = useState(false)
   const galleryRef = useRef(null)
@@ -50,7 +51,7 @@ export default function PortfolioDetail({ project, images }) {
     <>
       <Seo
         title={`โครงการ ${project}`}
-        canonicalPathname={`/portfolios/${project}`}
+        canonicalPathname={projectPathname}
         description={`แกลเลอรีผลงานสำหรับโครงการ ${project} - Kitti Construction`}
         schema={[
           {
@@ -60,7 +61,7 @@ export default function PortfolioDetail({ project, images }) {
             url:
               (process.env.NEXT_PUBLIC_SITE_URL ||
                 'https://kitticonstruction.com') +
-              `/portfolios/${project}`,
+              projectPathname,
             publisher: {
               '@type': 'Organization',
               name: 'Kitti Construction',
@@ -70,7 +71,7 @@ export default function PortfolioDetail({ project, images }) {
           buildBreadcrumbSchema([
             { name: 'หน้าแรก', pathname: '/' },
             { name: 'ผลงานของเรา', pathname: '/portfolios' },
-            { name: `โครงการ ${project}`, pathname: `/portfolios/${project}` },
+            { name: `โครงการ ${project}`, pathname: projectPathname },
           ]),
         ]}
       />
