@@ -5,6 +5,7 @@ import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import Seo from '../components/Seo'
 import HazardStripe from '../components/HazardStripe'
 import { buildBreadcrumbSchema } from '../lib/breadcrumbSchema'
+import { LOGO_URL } from '../lib/siteUrl'
 
 const values = [
   'ทีมงานมืออาชีพ ดูแลงานตั้งแต่เริ่มต้นจนส่งมอบ',
@@ -36,7 +37,7 @@ export default function About() {
             publisher: {
               '@type': 'Organization',
               name: 'Kitti Construction',
-              logo: '/images/logo.png',
+              logo: LOGO_URL,
             },
           },
           buildBreadcrumbSchema([

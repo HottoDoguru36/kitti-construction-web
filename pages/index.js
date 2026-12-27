@@ -7,6 +7,7 @@ import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import HazardStripe from '../components/HazardStripe'
 import StatCounter from '../components/StatCounter'
+import { LOGO_URL } from '../lib/siteUrl'
 
 const heroSlides = [
   {
@@ -127,7 +128,7 @@ export default function Home() {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'Kitti Construction',
-            logo: '/images/logo.png',
+            logo: LOGO_URL,
             url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kitticonstruction.com') + '/',
             sameAs: ['https://www.facebook.com/profile.php?id=100057677932751'],
           },
@@ -135,7 +136,7 @@ export default function Home() {
             '@context': 'https://schema.org',
             '@type': 'GeneralContractor',
             name: 'Kitti Construction',
-            image: '/images/logo.png',
+            image: LOGO_URL,
             telephone: '+66-85-814-5434',
             email: 'kitticonstruction1624@gmail.com',
             url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kitticonstruction.com') + '/',

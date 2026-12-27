@@ -7,6 +7,7 @@ import Seo from '../../components/Seo'
 import HazardStripe from '../../components/HazardStripe'
 import { getServicesData } from '../../lib/servicesData'
 import { buildBreadcrumbSchema } from '../../lib/breadcrumbSchema'
+import { LOGO_URL } from '../../lib/siteUrl'
 
 function slugify(value) {
   return String(value)
@@ -276,13 +277,13 @@ export default function Services({ categories }) {
         schema={[
           {
             '@context': 'https://schema.org',
-            '@type': 'ServicePage',
+            '@type': 'CollectionPage',
             name: 'บริการรับเหมาก่อสร้าง - Kitti Construction',
             url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kitticonstruction.com') + '/services',
             publisher: {
               '@type': 'Organization',
               name: 'Kitti Construction',
-              logo: '/images/logo.png',
+              logo: LOGO_URL,
             },
           },
           buildBreadcrumbSchema([

@@ -7,6 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 import Seo from '../../components/Seo'
 import { getPortfolioList, getPortfolioImages } from '../../lib/portfoliosData'
 import { buildBreadcrumbSchema } from '../../lib/breadcrumbSchema'
+import { LOGO_URL } from '../../lib/siteUrl'
 
 export default function PortfolioDetail({ project, images }) {
   const projectPathname = `/portfolios/${encodeURIComponent(project)}`
@@ -65,7 +66,7 @@ export default function PortfolioDetail({ project, images }) {
             publisher: {
               '@type': 'Organization',
               name: 'Kitti Construction',
-              logo: '/images/logo.png',
+              logo: LOGO_URL,
             },
           },
           buildBreadcrumbSchema([

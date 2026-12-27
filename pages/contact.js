@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import HazardStripe from '../components/HazardStripe'
 import { buildBreadcrumbSchema } from '../lib/breadcrumbSchema'
+import { LOGO_URL } from '../lib/siteUrl'
 
 export default function Contact() {
   const [formSubmitted, setFormSubmitted] = useState(false)
@@ -56,7 +57,7 @@ export default function Contact() {
             publisher: {
               '@type': 'Organization',
               name: 'Kitti Construction',
-              logo: '/images/logo.png',
+              logo: LOGO_URL,
             },
           },
           buildBreadcrumbSchema([
