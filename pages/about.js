@@ -45,7 +45,7 @@ export default function About() {
         <section className="wrap grid gap-16 py-20 lg:grid-cols-2 lg:gap-20 lg:py-28">
           <div>
             <h2 className="text-3xl sm:text-4xl">สิ่งที่เราให้ความสำคัญ</h2>
-            <ul className="mt-8 grid gap-6">
+            <ul data-reveal="list" className="mt-8 grid gap-6">
               {values.map((item) => (
                 <li key={item} className="flex gap-3 text-lg leading-8">
                   <CheckIcon className="mt-1 h-6 w-6 flex-none text-brand" aria-hidden="true" />
@@ -54,9 +54,9 @@ export default function About() {
               ))}
             </ul>
           </div>
-          <div className="on-dark bg-brand p-8 text-white sm:p-12">
+          <div data-reveal="up" className="on-dark bg-brand p-8 text-white sm:p-12">
             <h2 className="text-3xl sm:text-4xl">บริการของเรา</h2>
-            <ul className="mt-8 grid gap-5 font-display text-xl font-semibold">
+            <ul data-reveal="list" className="mt-8 grid gap-5 font-display text-xl font-semibold">
               {services.map((service) => (
                 <li key={service}>{service}</li>
               ))}

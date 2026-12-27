@@ -61,14 +61,15 @@ export default function PortfolioDetail({ project, cover, images }) {
                 type="button"
                 onClick={() => setOpenIndex(index)}
                 aria-label={`ขยายภาพที่ ${index + 1}`}
-                className="relative aspect-square overflow-hidden bg-sky"
+                style={{ '--delay': `${(index % PAGE_SIZE) * 30}ms` }}
+                className="rise-in relative aspect-square overflow-hidden bg-sky"
               >
                 <Image
                   src={src}
                   alt={`งานก่อสร้างโครงการ ${project} ภาพที่ ${index + 1}`}
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition-opacity hover:opacity-85"
+                  className="object-cover transition-transform duration-500 hover:scale-105 active:scale-105"
                 />
               </button>
             ))}

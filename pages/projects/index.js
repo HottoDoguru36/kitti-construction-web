@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import Seo from '../../components/Seo'
 import PageHeader from '../../components/PageHeader'
+import BarReveal from '../../components/BarReveal'
 import ProcessTimeline from '../../components/ProcessTimeline'
 import { buildBreadcrumbSchema, buildPageSchema } from '../../lib/breadcrumbSchema'
 
@@ -44,9 +45,9 @@ export default function Projects() {
 
         <section className="wrap py-20">
           <h2 className="text-3xl sm:text-4xl">ประเภทงานที่เรารับ</h2>
-          <dl className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
+          <dl data-reveal="list" className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {projects.map((project) => (
-              <div key={project.title} className="border-l-[6px] border-brand pl-5">
+              <div key={project.title} className="bar-item">
                 <dt className="font-display text-xl font-semibold">{project.title}</dt>
                 <dd className="mt-2 text-lg leading-8 text-ink-soft">{project.description}</dd>
               </div>
@@ -56,7 +57,7 @@ export default function Projects() {
 
         <section className="bg-sky">
           <div className="grid lg:grid-cols-2">
-            <div className="relative aspect-[4/3] lg:order-last lg:aspect-auto">
+            <BarReveal cover="sky" className="aspect-[4/3] lg:order-last lg:aspect-auto">
               <Image
                 src="/images/our-service/fullservice.jpg"
                 alt="แบบบ้านสองชั้นสไตล์คลาสสิก โดย Kitti Construction"
@@ -64,7 +65,7 @@ export default function Projects() {
                 sizes="(min-width: 1024px) 75vw, 100vw"
                 className="object-cover"
               />
-            </div>
+            </BarReveal>
             <div className="px-5 py-16 sm:px-8 lg:ml-auto lg:w-full lg:max-w-[40rem] lg:py-24 lg:pr-16">
               <h2 className="text-3xl sm:text-4xl">ขั้นตอนการทำงาน</h2>
               <ProcessTimeline steps={workflowSteps} />

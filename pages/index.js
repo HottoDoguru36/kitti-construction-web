@@ -7,12 +7,13 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
 import GableFrame from '../components/GableFrame'
+import BarReveal from '../components/BarReveal'
 import StatCounter from '../components/StatCounter'
 import ContactForm from '../components/ContactForm'
 import { COMPANY } from '../lib/company'
 import { LOGO_URL, SITE_URL } from '../lib/siteUrl'
 
-const SLIDE_MS = 6000
+const SLIDE_MS = 7000 // keep in step with .slide-timer
 
 const heroSlides = [
   {
@@ -89,6 +90,7 @@ const schema = [
 
 export default function Home() {
   const [current, setCurrent] = useState(0)
+  const [swaps, setSwaps] = useState(0)
   const [autoPlay, setAutoPlay] = useState(true)
   // Later slides load only once they are needed, so the first photo gets the bandwidth.
   const [loaded, setLoaded] = useState(1)
@@ -96,7 +98,10 @@ export default function Home() {
   useEffect(() => {
     if (!autoPlay || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const preload = setTimeout(() => setLoaded(heroSlides.length), SLIDE_MS / 2)
-    const interval = setInterval(() => setCurrent((prev) => (prev + 1) % heroSlides.length), SLIDE_MS)
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % heroSlides.length)
+      setSwaps((n) => n + 1)
+    }, SLIDE_MS)
     return () => {
       clearTimeout(preload)
       clearInterval(interval)
@@ -105,6 +110,8 @@ export default function Home() {
 
   const showSlide = (index) => {
     setAutoPlay(false)
+    if (index === current) return
+    setSwaps((n) => n + 1)
     setLoaded(heroSlides.length)
     setCurrent(index)
   }
@@ -123,18 +130,18 @@ export default function Home() {
           <div className="border-b-[6px] border-brand">
             <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:items-stretch lg:gap-12">
               <div className="flex flex-col justify-center pt-10 sm:pt-14 lg:py-16">
-                <h1 className="text-[2.125rem] font-bold !leading-[1.25] text-brand sm:text-6xl lg:text-[3.25rem]">
+                <h1 className="rise-in text-[2.125rem] font-bold !leading-[1.25] text-brand sm:text-6xl lg:text-[3.25rem]">
                   รับสร้างบ้าน
                   <br />
                   และอาคาร<span className="whitespace-nowrap">ครบวงจร</span>
                 </h1>
 
-                <div className="mt-6 grid max-w-lg">
+                <div style={{ '--delay': '120ms' }} className="rise-in mt-6 grid max-w-lg">
                   {heroSlides.map((slide, index) => (
                     <div
                       key={slide.title}
                       aria-hidden={index !== current}
-                      className={`col-start-1 row-start-1 transition-opacity duration-500 ${index === current ? 'opacity-100' : 'opacity-0'}`}
+                      className={`col-start-1 row-start-1 transition duration-500 ${index === current ? 'opacity-100 delay-500' : 'translate-y-3 opacity-0'}`}
                     >
                       <p className="font-display text-xl font-semibold leading-8">{slide.title}</p>
                       <p className="mt-2 text-lg leading-8 text-ink-soft">{slide.description}</p>
@@ -142,7 +149,7 @@ export default function Home() {
                   ))}
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div style={{ '--delay': '240ms' }} className="rise-in mt-8 flex flex-wrap gap-3">
                   <Link href="/contact" className="btn-primary">ขอใบเสนอราคา</Link>
                   <Link href="/portfolios" className="btn-outline">ดูผลงานของเรา</Link>
                 </div>
@@ -157,13 +164,17 @@ export default function Home() {
                       aria-current={index === current}
                       className="group flex h-8 w-11 items-center"
                     >
-                      <span className={`h-1.5 w-full transition-colors ${index === current ? 'bg-brand' : 'bg-sky-deep group-hover:bg-brand/60'}`} />
+                      <span className="block h-1.5 w-full bg-sky-deep transition-colors group-hover:bg-brand/40">
+                        {index === current && (
+                          <span className={`block h-full bg-brand ${autoPlay ? 'slide-timer' : ''}`} />
+                        )}
+                      </span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <GableFrame className="aspect-[6/5] lg:mt-8 lg:aspect-auto lg:min-h-[36rem]">
+              <GableFrame swapKey={swaps} className="aspect-[6/5] lg:mt-8 lg:aspect-auto lg:min-h-[36rem]">
                 {heroSlides.slice(0, loaded).map((slide, index) => (
                   <Image
                     key={slide.image}
@@ -172,7 +183,7 @@ export default function Home() {
                     fill
                     priority={index === 0}
                     sizes="(min-width: 1024px) 60vw, 130vw"
-                    className={`object-cover transition-opacity duration-1000 ${index === current ? 'opacity-100' : 'opacity-0'}`}
+                    className={`hero-photo object-cover ${index === current ? 'hero-photo-active opacity-100' : 'opacity-0'}`}
                   />
                 ))}
               </GableFrame>
@@ -181,19 +192,19 @@ export default function Home() {
 
           <div className="bg-white">
             <div className="wrap py-16 sm:py-20">
-              <h2 className="text-3xl sm:text-4xl">หมวดหมู่บ้านของเรา</h2>
+              <h2 data-reveal="up" className="text-3xl sm:text-4xl">หมวดหมู่บ้านของเรา</h2>
               <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
                 {serviceCategories.map((service) => (
                   <Link key={service.title} href="/services" className="group">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-sky">
+                    <BarReveal className="aspect-[4/5]">
                       <Image
                         src={service.img}
                         alt={`${service.desc} แบบ ${service.title} โดย Kitti Construction`}
                         fill
                         sizes="(min-width: 1024px) 45vw, 90vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105 group-active:scale-105"
                       />
-                    </div>
+                    </BarReveal>
                     <h3 className="mt-4 text-xl group-hover:text-brand sm:text-2xl">{service.desc}</h3>
                     <p className="text-ink-soft">{service.title}</p>
                   </Link>
@@ -205,7 +216,7 @@ export default function Home() {
 
         <section className="bg-sky">
           <div className="grid lg:grid-cols-2">
-            <div className="relative aspect-[4/3] lg:aspect-auto">
+            <BarReveal cover="sky" className="aspect-[4/3] lg:aspect-auto">
               <Image
                 src="/images/our-service/fullservice.jpg"
                 alt="แบบบ้านสองชั้นสไตล์คลาสสิก โดย Kitti Construction"
@@ -213,8 +224,8 @@ export default function Home() {
                 sizes="(min-width: 1024px) 75vw, 100vw"
                 className="object-cover"
               />
-            </div>
-            <div className="px-5 py-16 sm:px-8 lg:max-w-[40rem] lg:py-28 lg:pl-16">
+            </BarReveal>
+            <div data-reveal="list" className="px-5 py-16 sm:px-8 lg:max-w-[40rem] lg:py-28 lg:pl-16">
               <h2 className="text-3xl sm:text-4xl">บริการรับเหมาก่อสร้างที่เน้นคุณภาพ <span className="whitespace-nowrap">ความสวยงาม</span> และความน่าเชื่อถือ</h2>
               <p className="mt-5 text-lg leading-8 text-ink-soft">
                 เราดูแลงานตั้งแต่แนวคิด ออกแบบ งบประมาณ ไปจนถึงงานก่อสร้างและส่งมอบจริง เพื่อให้เจ้าของบ้านมั่นใจได้ทั้งคุณภาพและความสบายใจ
@@ -241,21 +252,21 @@ export default function Home() {
 
         <section>
           <div className="wrap grid gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20 lg:py-28">
-            <div>
+            <div data-reveal="up">
               <h2 className="text-3xl sm:text-4xl">เพราะเราให้ความสำคัญกับคุณภาพและความสบายใจของลูกค้า</h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">
                 ตั้งแต่งานเริ่มต้นจนถึงวันส่งมอบ เราเดินงานแบบมืออาชีพ ตรวจสอบทุกจุดเพื่อผลลัพธ์ที่ดีที่สุด
               </p>
-              <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              <ul data-reveal="list" className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
                 {reasons.map((item) => (
-                  <li key={item} className="border-l-[6px] border-brand pl-4 font-display text-lg font-semibold leading-8">
+                  <li key={item} className="bar-item font-display text-lg font-semibold leading-8">
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
             <Link href="/portfolios/เพิ่มสิน 2" className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-sky">
+              <BarReveal className="aspect-[4/5]">
                 <Image
                   src="/images/portfolios/เพิ่มสิน 2/cover.jpg"
                   alt="บ้านสองชั้นที่สร้างเสร็จจริง โครงการเพิ่มสิน 2 ถ่ายช่วงค่ำ"
@@ -263,7 +274,7 @@ export default function Home() {
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
-              </div>
+              </BarReveal>
               <p className="mt-3 text-ink-soft">
                 งานสร้างจริง <span className="font-medium text-brand underline underline-offset-4 group-hover:no-underline">โครงการเพิ่มสิน 2</span>
               </p>
@@ -273,7 +284,7 @@ export default function Home() {
 
         <section className="bg-sky">
           <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <div>
+            <div data-reveal="up">
               <h2 className="text-3xl sm:text-4xl">ติดตามผลงานและอัปเดตล่าสุดของเรา</h2>
               <p className="mt-5 max-w-md text-lg leading-8 text-ink-soft">
                 ดูงานจริงจากหน้างาน ผลงานและรีวิวเพิ่มเติม หรือทักหาเราทาง Messenger ได้จากเพจ Facebook
@@ -314,7 +325,7 @@ export default function Home() {
 
         <section className="on-dark bg-brand text-white">
           <div className="wrap grid gap-10 py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <div>
+            <div data-reveal="up">
               <h2 className="text-3xl sm:text-4xl">เริ่มต้นโครงการของคุณกับเรา</h2>
               <p className="mt-5 max-w-md text-lg leading-8 text-sky">
                 กรอกข้อมูลเบื้องต้นเพื่อให้ทีมงานติดต่อกลับและประเมินงานได้อย่างเหมาะสม หรือโทรคุยกับ{COMPANY.contactPerson}ได้โดยตรง
@@ -323,7 +334,9 @@ export default function Home() {
                 {COMPANY.phone}
               </a>
             </div>
-            <ContactForm />
+            <div data-reveal="up">
+              <ContactForm />
+            </div>
           </div>
         </section>
       </main>

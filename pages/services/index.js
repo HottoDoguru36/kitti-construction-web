@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import Seo from '../../components/Seo'
 import PageHeader from '../../components/PageHeader'
+import BarReveal from '../../components/BarReveal'
 import Lightbox from '../../components/Lightbox'
 import { getServicesData } from '../../lib/servicesData'
 import { displayName, splitCategory } from '../../lib/company'
@@ -56,7 +57,7 @@ export default function Services({ categories }) {
         {sections.map((section, sectionIndex) => (
           <section key={section.id} id={section.id} className={sectionIndex % 2 ? 'bg-sky' : ''}>
             <div className="wrap py-16 sm:py-20">
-              <h2 className="text-3xl sm:text-4xl">{section.kind || section.name}</h2>
+              <h2 data-reveal="up" className="text-3xl sm:text-4xl">{section.kind || section.name}</h2>
               {section.kind && <p className="mt-1 text-lg text-ink-soft">{section.name}</p>}
               <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {section.items.map((item) => {
@@ -69,15 +70,15 @@ export default function Services({ categories }) {
                       disabled={!item.images.length}
                       className="group text-left"
                     >
-                      <div className="relative aspect-[4/3] overflow-hidden bg-sky-deep">
+                      <BarReveal cover={sectionIndex % 2 ? 'sky' : 'white'} className="aspect-[4/3]">
                         <Image
                           src={item.cover || section.cover || '/images/our-service/fullservice.jpg'}
                           alt={`${section.kind} ${name} โดย Kitti Construction`}
                           fill
                           sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 120vw"
-                          className="object-cover"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105 group-active:scale-105"
                         />
-                      </div>
+                      </BarReveal>
                       <h3 className="mt-4 text-xl group-hover:text-brand">{name}</h3>
                       <p className="mt-1 text-ink-soft">ดูภาพทั้งหมด {item.images.length} ภาพ</p>
                     </button>

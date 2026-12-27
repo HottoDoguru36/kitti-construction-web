@@ -67,15 +67,16 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b-[6px] border-brand bg-white md:hidden">
+        <div id="mobile-menu" className="menu-open absolute inset-x-0 top-full border-b-[6px] border-brand bg-white md:hidden">
           <div className="wrap grid py-3">
-            {navItems.map((item) => (
+            {navItems.map((item, index) => (
               <Link
                 key={item.href}
                 href={item.href}
+                style={{ '--delay': `${60 + index * 45}ms` }}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`py-3 font-display text-xl font-semibold ${isActive(item.href) ? 'text-brand' : ''}`}
+                className={`rise-in py-3 font-display text-xl font-semibold ${isActive(item.href) ? 'text-brand' : ''}`}
               >
                 {item.label}
               </Link>
